@@ -1,0 +1,168 @@
+/* GENERAL PAGE BACKGROUND */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+  background-color: #acdbee; /* Change page background color here */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* CENTRAL CARD */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 900px;
+  height: 500px;
+}
+
+.login-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* LEFT SIDE WITH IMAGE (BIGGER) */
+.login-left {
+  flex: 2; /* larger than right side */
+  background: url("../../ressources/phalbm25180087.webp") no-repeat center
+    center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.image-text {
+  margin-top: 40px;
+  color: white;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* RIGHT SIDE WITH FORM */
+.login-right {
+  flex: 1; /* smaller */
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* FORM ELEMENTS */
+.login-right h2 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #333;
+  text-align: center; /* center the title */
+  width: 100%;
+}
+
+.input-group {
+  position: relative;
+  width: 80%; /* constrain width */
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 18px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: #4caf50;
+}
+
+/* LOGIN BUTTON CENTERED */
+.login-btn {
+  width: 60%; /* controlled width */
+  padding: 12px;
+  background-color: black;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 20px auto 0 auto; /* center horizontally with margin-top */
+}
+
+.login-btn:hover {
+  background-color: #080808;
+}
+
+/* SIGNUP TEXT */
+.signup-text {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+  width: 80%; /* same width as inputs */
+}
+
+.signup-text a {
+  color: #4caf50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 900px) {
+  .login-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .login-left,
+  .login-right {
+    flex: none;
+    width: 100%;
+    height: 300px;
+  }
+
+  .login-left .image-text {
+    font-size: 1.5em;
+  }
+
+  .input-group,
+  .signup-text {
+    width: 90%;
+  }
+
+  .login-btn {
+    width: 80%;
+  }
+}

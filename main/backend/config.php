@@ -47,4 +47,27 @@ function currentUserId()
 {
     return $_SESSION['user_id'] ?? null;
 }
+
+function currentUserName($mysqli)
+{
+    $id = currentUserId();
+
+    if ($id === null) {
+        return null;
+    }
+
+    $id = (int) $id;
+
+    $query = "SELECT nom FROM users WHERE id = $id LIMIT 1";
+
+    $result = $mysqli->query($query);
+
+    if ($result && $row = $result->fetch_assoc()) {
+        return $row['nom'];
+    }
+
+    return null;
+}
+
+
 ?>
