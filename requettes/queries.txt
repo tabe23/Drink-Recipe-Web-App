@@ -1,0 +1,32 @@
+//Pour afficher les sous-categories d'un element
+SELECT i2.nom
+FROM ingredient_hierarchy h
+JOIN ingredients i1 ON h.parent_id = i1.id
+JOIN ingredients i2 ON h.child_id = i2.id
+WHERE i1.nom = 'Liqueur';
+
+OR
+
+SELECT child_name FROM ingredient_children
+WHERE parent_name = 'Liqueur';
+
+
+//Pour afficher les super-categories d'un element
+SELECT i1.nom
+FROM ingredient_hierarchy h
+JOIN ingredients i1 ON h.parent_id = i1.id
+JOIN ingredients i2 ON h.child_id = i2.id
+WHERE i2.nom = 'Liqueur';
+
+OR
+
+SELECT parent_name FROM ingredient_parents
+WHERE child_name = 'Liqueur';
+
+
+//Pour afficher les elements d'index d'un recette d'apres son id
+SELECT ingredient_name 
+FROM view_recipe_ingredients
+WHERE recipe_id = 107;
+
+
