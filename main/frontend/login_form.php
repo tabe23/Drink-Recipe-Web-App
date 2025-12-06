@@ -27,7 +27,7 @@
                 <form action="../backend/login.php" method="POST">
                     <div class="input-group">
                         <i class="fas fa-user"></i>
-                        <input type="text" name="login" placeholder="Nom d'utilisateur" required>
+                        <input type="text" name="login" placeholder="Login" required>
                     </div>
                     <div class="input-group">
                         <i class="fas fa-lock"></i>
