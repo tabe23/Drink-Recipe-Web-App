@@ -3,7 +3,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: "Arial", sans-serif;
-  background-color: #acdbee; /* Change page background color here */
+  background-color: #bbdeec; /* Change page background color here */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -51,7 +51,7 @@ body {
 
 /* RIGHT SIDE WITH FORM */
 .login-right {
-  flex: 1; /* smaller */
+  flex: 1;
   background-color: white;
   display: flex;
   flex-direction: column;
@@ -60,6 +60,7 @@ body {
   padding: 40px;
   position: relative;
   box-sizing: border-box;
+  text-align: center;
 }
 
 /* FORM ELEMENTS */
@@ -67,13 +68,13 @@ body {
   margin-bottom: 30px;
   font-size: 28px;
   color: #333;
-  text-align: center; /* center the title */
   width: 100%;
 }
 
 .input-group {
   position: relative;
-  width: 80%; /* constrain width */
+  width: 100%;
+  max-width: 280px;
   margin-bottom: 20px;
   box-sizing: border-box;
 }
@@ -99,12 +100,13 @@ body {
 }
 
 .input-group input:focus {
-  border-color: #4caf50;
+  border-color: #000000;
 }
 
 /* LOGIN BUTTON CENTERED */
 .login-btn {
-  width: 60%; /* controlled width */
+  width: 100%;
+  max-width: 200px;
   padding: 12px;
   background-color: black;
   border: none;
@@ -113,7 +115,7 @@ body {
   font-size: 18px;
   cursor: pointer;
   transition: all 0.3s ease;
-  margin: 20px auto 0 auto; /* center horizontally with margin-top */
+  margin-top: 20px;
 }
 
 .login-btn:hover {
@@ -124,9 +126,9 @@ body {
 .signup-text {
   margin-top: 15px;
   font-size: 14px;
-  color: #555;
-  text-align: center;
-  width: 80%; /* same width as inputs */
+  color: #444040;
+  width: 100%;
+  max-width: 280px;
 }
 
 .signup-text a {
@@ -160,9 +162,11 @@ body {
   .input-group,
   .signup-text {
     width: 90%;
+    max-width: none;
   }
 
   .login-btn {
     width: 80%;
+    max-width: none;
   }
 }
