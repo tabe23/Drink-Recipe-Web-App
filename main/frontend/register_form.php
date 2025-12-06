@@ -1,58 +1,63 @@
-<?php require_once "../backend/config.php"; ?>
-<!DOCTYPE html>
-<html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <title>Inscription</title>
+    <link rel="stylesheet" href="../css/register_style.css">
 </head>
 
 <body>
+    <div class="register-container">
+        <!-- Left side -->
+        <div class="register-left">
+            <!-- <div class="image-text"> Bienvenue</div> -->
+        </div>
 
-    <h2>Créer un compte</h2>
+        <!-- Right side form -->
+        <div class="register-right">
+            <h2>Créer un compte</h2>
+            <form action="../backend/register.php" method="POST">
+                <div class="input-group">
+                    <input type="text" name="login" placeholder="Login" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Mot de passe" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" name="nom" placeholder="Nom">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="prenom" placeholder="Prénom">
+                </div>
+                <div class="input-group">
+                    <select name="sexe">
+                        <option value="">Sexe</option>
+                        <option value="H">Homme</option>
+                        <option value="F">Femme</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <input type="date" name="date_naissance" placeholder="Date de naissance">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="adresse" placeholder="Adresse">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="code_postal" placeholder="Code postal">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="ville" placeholder="Ville">
+                </div>
+                <div class="input-group">
+                    <input type="text" name="telephone" placeholder="Téléphone">
+                </div>
 
-    <form action="../backend/register.php" method="POST">
+                <button type="submit">S'inscrire</button>
+            </form>
 
-        <label>Login:</label>
-        <input type="text" name="login" required>
-
-        <label>Mot de passe:</label>
-        <input type="password" name="password" required>
-
-        <label>Nom:</label>
-        <input type="text" name="nom">
-
-        <label>Prénom:</label>
-        <input type="text" name="prenom">
-
-        <label>Sexe:</label>
-        <select name="sexe">
-            <option value="">--</option>
-            <option value="H">Homme</option>
-            <option value="F">Femme</option>
-        </select>
-
-        <label>Email:</label>
-        <input type="email" name="email">
-
-        <label>Date de naissance:</label>
-        <input type="date" name="date_naissance">
-
-        <label>Adresse:</label>
-        <input type="text" name="adresse">
-
-        <label>Code postal:</label>
-        <input type="text" name="code_postal">
-
-        <label>Ville:</label>
-        <input type="text" name="ville">
-
-        <label>Téléphone:</label>
-        <input type="text" name="telephone">
-
-        <button type="submit">S'inscrire</button>
-    </form>
-
-</body>
-
-</html>
+            <p class="login-text">Déjà un compte ? <a href="login_form.php">Se connecter</a></p>
+        </div>
+    </div>
+    <!-- Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>

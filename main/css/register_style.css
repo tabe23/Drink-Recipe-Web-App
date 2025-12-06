@@ -1,0 +1,175 @@
+/* ================= GENERAL PAGE BACKGROUND ================= */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+  background-color: #4abbe7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ================= FLOATING CARD ================= */
+.register-container {
+  display: flex;
+  width: 900px;
+  height: 500px;
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= LEFT SIDE WITH IMAGE ================= */
+.register-left {
+  flex: 2;
+  background: url("../../ressources/shutterstock_1048367083-scaled.webp")
+    no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.register-left h1 {
+  color: white;
+  text-align: center;
+  font-size: 2em;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* ================= RIGHT SIDE FORM ================= */
+.register-right {
+  flex: 1;
+  padding: 30px 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center horizontally */
+  justify-content: flex-start;
+}
+
+/* Form heading */
+.register-right h2 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #333;
+  text-align: center;
+}
+
+/* Input group */
+.input-group {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #020202;
+}
+
+/* Submit button */
+.register-right button {
+  width: 90%;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  margin-left: 15px;
+}
+
+.register-right button:hover {
+  background-color: #080808;
+}
+
+/* "Already have account" text */
+.login-text {
+  margin-top: 1px;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+.login-text a {
+  color: #4caf50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar styling */
+.register-right::-webkit-scrollbar {
+  width: 8px;
+}
+
+.register-right::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 8px;
+}
+
+.register-right::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 8px;
+}
+
+.register-right::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ================= RESPONSIVE ================= */
+@media screen and (max-width: 900px) {
+  .register-container {
+    flex-direction: column;
+    width: 90%;
+    height: 80%;
+  }
+
+  .register-left,
+  .register-right {
+    flex: none;
+    width: 100%;
+    height: 250px;
+  }
+
+  .register-left h1 {
+    font-size: 1.5em;
+  }
+
+  .register-right {
+    height: auto;
+    max-height: 300px;
+  }
+
+  .input-group {
+    width: 90%;
+  }
+
+  .register-right button {
+    width: 60%;
+  }
+}
