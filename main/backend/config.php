@@ -69,5 +69,29 @@ function currentUserName($mysqli)
     return null;
 }
 
+function generateImageName($titre)
+{
+    // Keep only the first 1 or 2 words
+    $words = preg_split('/\s+/', trim($titre));
+    $base = $words[0];
+    if (isset($words[1])) {
+        $base .= " " . $words[1];
+    }
+
+    // Remove accents
+    $base = iconv('UTF-8', 'ASCII//TRANSLIT', $base);
+
+    // Remove special characters except letters, numbers, spaces
+    $base = preg_replace('/[^a-zA-Z0-9 ]/', '', $base);
+
+    // Replace spaces with underscore
+    $base = str_replace(' ', '_', $base);
+
+    // Lowercase then capitalize first letter
+    $base = strtolower($base);
+    $base = ucfirst($base);
+
+    return $base . ".jpg";
+}
 
 ?>

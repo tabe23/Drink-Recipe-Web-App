@@ -1,16 +1,64 @@
-/* GENERAL PAGE BACKGROUND */
+/* ================= GENERAL PAGE BACKGROUND ================= */
 body {
   margin: 0;
   padding: 0;
   font-family: "Arial", sans-serif;
-  background-color: #bbdeec; /* Change page background color here */
+  background-color: white;
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: fixed; /* header stays at the top */
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 60px; /* uniform height */
+  border-radius: 15px;
+  width: 100%;
+}
+
+/* Header title */
+.dashboard-header .header-left h1 {
+  margin: 0;
+  font-size: 20px; /* smaller to fit header */
+  color: #000;
+}
+
+/* Header button styled like form buttons */
+.dashboard-header .header-right button {
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dashboard-header .header-right button:hover {
+  background-color: #080808;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: calc(100vh - 60px); /* subtract header height */
+  margin-top: 60px; /* same as header height */
 }
 
-/* CENTRAL CARD */
+/* ================= CENTRAL CARD ================= */
 .login-container {
   display: flex;
   justify-content: center;
@@ -28,7 +76,7 @@ body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* LEFT SIDE WITH IMAGE (BIGGER) */
+/* ================= LEFT SIDE WITH IMAGE ================= */
 .login-left {
   flex: 2; /* larger than right side */
   background: url("../../ressources/phalbm25180087.webp") no-repeat center
@@ -41,7 +89,7 @@ body {
 }
 
 .image-text {
-  margin-top: 40px;
+  margin-top: 100px;
   color: white;
   text-align: center;
   font-size: 2em;
@@ -49,7 +97,7 @@ body {
   text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
 }
 
-/* RIGHT SIDE WITH FORM */
+/* ================= RIGHT SIDE WITH FORM ================= */
 .login-right {
   flex: 1;
   background-color: white;
@@ -63,7 +111,7 @@ body {
   text-align: center;
 }
 
-/* FORM ELEMENTS */
+/* Form heading */
 .login-right h2 {
   margin-bottom: 30px;
   font-size: 28px;
@@ -71,6 +119,7 @@ body {
   width: 100%;
 }
 
+/* Input group */
 .input-group {
   position: relative;
   width: 100%;
@@ -141,7 +190,7 @@ body {
   text-decoration: underline;
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
 @media screen and (max-width: 900px) {
   .login-card {
     flex-direction: column;
