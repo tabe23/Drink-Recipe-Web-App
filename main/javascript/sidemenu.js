@@ -1,6 +1,8 @@
+// file: sidemenu.js
 document.addEventListener("DOMContentLoaded", () => {
   const rootList = document.getElementById("ingredient-list");
   const cardsContainer = document.getElementById("cards-container");
+  let lastClickedButton = null;
 
   // Load top categories
   fetch("../backend/get_top_categories.php")
@@ -19,17 +21,50 @@ document.addEventListener("DOMContentLoaded", () => {
     button.textContent = name;
 
     const subUl = document.createElement("ul");
+    subUl.classList.add("subcat");
     subUl.style.display = "none";
 
     button.addEventListener("click", () => {
+      // Highlight current category
+      if (lastClickedButton) lastClickedButton.classList.remove("active");
+      button.classList.add("active");
+      lastClickedButton = button;
+
+      // Filter recipes including all descendants
       filterRecipes(name);
-      subUl.style.display = subUl.style.display === "none" ? "block" : "none";
-      if (subUl.style.display === "block") loadChildren(name, subUl);
+
+      // Close unrelated branches
+      closeUnrelatedBranches(li);
+
+      // Toggle sublist
+      if (subUl.style.display === "none") {
+        subUl.style.display = "block";
+        loadChildren(name, subUl);
+      } else {
+        subUl.style.display = "none";
+        subUl.innerHTML = "";
+      }
     });
 
     li.appendChild(button);
     li.appendChild(subUl);
     return li;
+  }
+
+  function closeUnrelatedBranches(currentLi) {
+    // Start from root and recursively close siblings that are not ancestors of currentLi
+    const allLis = rootList.querySelectorAll("li");
+    allLis.forEach((li) => {
+      if (!li.contains(currentLi) && li !== currentLi) {
+        const ul = li.querySelector("ul.subcat");
+        if (ul) {
+          ul.style.display = "none";
+          ul.innerHTML = "";
+        }
+        const btn = li.querySelector("button.sidebar-item");
+        if (btn) btn.classList.remove("active");
+      }
+    });
   }
 
   function loadChildren(parentName, container) {
@@ -42,7 +77,8 @@ document.addEventListener("DOMContentLoaded", () => {
         children.forEach((child) =>
           container.appendChild(createCategoryNode(child))
         );
-      });
+      })
+      .catch((err) => console.error("Error loading children:", err));
   }
 
   function loadRecipes(ingredient) {
@@ -62,7 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
         recipes.forEach((r) => cardsContainer.appendChild(createRecipeCard(r)));
-      });
+      })
+      .catch((err) => console.error("Error loading recipes:", err));
   }
 
   function filterRecipes(ingredient) {
@@ -72,12 +109,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function createRecipeCard(recipe) {
     const div = document.createElement("div");
     div.className = "card";
+
+    // Generate image name like PHP
+    const imageName = generateImageName(recipe.titre);
+    const imagePath = `../Photos/${imageName}`;
+
     div.innerHTML = `
       <div class="card-image">
-        <img src="../Photos/${recipe.titre
-          .toLowerCase()
-          .replace(/\s+/g, "_")}.jpg"
-             onerror="this.src='../../ressources/empty.jpg'">
+        <img src="${imagePath}" onerror="this.src='../../ressources/empty.jpg'">
       </div>
       <h3>${recipe.titre}</h3>
       <p><strong>Préparation:</strong> ${recipe.preparation}</p>
@@ -90,5 +129,18 @@ document.addEventListener("DOMContentLoaded", () => {
       </form>
     `;
     return div;
+  }
+
+  function generateImageName(titre) {
+    const words = titre.trim().split(/\s+/);
+    let base = words[0];
+    if (words[1]) base += " " + words[1];
+
+    base = base.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    base = base.replace(/[^a-zA-Z0-9 ]/g, "");
+    base = base.replace(/\s+/g, "_");
+    base = base.toLowerCase();
+    base = base.charAt(0).toUpperCase() + base.slice(1);
+    return base + ".jpg";
   }
 });
