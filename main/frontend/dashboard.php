@@ -9,6 +9,7 @@ require_once "../backend/config.php";
     <title>Dashboard - SipCraft</title>
     <link rel="stylesheet" href="../css/dashboard_style.css">
     <script src="../javascript/sidemenu.js" defer></script>
+    <script src="../javascript/search.js" defer></script>
 </head>
 
 <body>
@@ -25,12 +26,18 @@ require_once "../backend/config.php";
                 <form action="../backend/dashboard.php" method="POST" style="display:inline;">
                     <button name="action" value="logout">Se déconnecter</button>
                 </form>
+                <form action="../backend/dashboard.php" method="POST" style="display:inline;">
+                    <button name="action" value="panier">🛒</button>
+                </form>
             <?php else: ?>
                 <form action="../backend/dashboard.php" method="POST" style="display:inline;">
                     <button name="action" value="register">S'inscrire</button>
                 </form>
                 <form action="../backend/dashboard.php" method="POST" style="display:inline;">
                     <button name="action" value="login">Se connecter</button>
+                </form>
+                <form action="../backend/dashboard.php" method="POST" style="display:inline;">
+                    <button name="action" value="panier">🛒</button>
                 </form>
             <?php endif; ?>
         </div>
@@ -47,12 +54,20 @@ require_once "../backend/config.php";
         </nav>
 
         <main class="dashboard-main">
+
             <div class="search-layer">
                 <div class="search-bars">
-                    <input type="text" placeholder="Inclure...">
-                    <input type="text" placeholder="Exclure...">
+                    <div class="search-bar">
+                        <input id="include-input" type="text" placeholder="Inclure..." />
+                    </div>
+
+                    <div class="search-bar">
+                        <input id="exclude-input" type="text" placeholder="Exclure..." />
+                    </div>
                 </div>
             </div>
+
+
 
             <!-- JS will populate this container -->
             <div class="cards-container" id="cards-container">
