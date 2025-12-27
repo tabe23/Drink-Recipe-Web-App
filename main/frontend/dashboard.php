@@ -54,43 +54,32 @@ require_once "../backend/config.php";
                 </div>
             </div>
 
-            <div class="cards-container">
-                <?php
-                $res = $mysqli->query("SELECT * FROM recipes ORDER BY id ASC");
-                while ($recipe = $res->fetch_assoc()):
-                    $recipeId = (int) $recipe['id'];
-                    $ingRes = $mysqli->query("
-                        SELECT i.nom 
-                        FROM recipe_ingredient ri 
-                        JOIN ingredients i ON ri.ingredient_id = i.id 
-                        WHERE ri.recipe_id = $recipeId
-                    ");
-                    $ingredients = [];
-                    while ($ing = $ingRes->fetch_assoc()) {
-                        $ingredients[] = $ing['nom'];
-                    }
-
-                    $imageName = generateImageName($recipe['titre']);
-                    $imagePath = "../Photos/" . $imageName;
-                    if (!file_exists($imagePath))
-                        $imagePath = "../../ressources/empty.jpg";
-                    ?>
-                    <div class="card">
-                        <div class="card-image"><img src="<?= $imagePath ?>" alt="<?= h($recipe['titre']) ?>"></div>
-                        <h3><?= h($recipe['titre']) ?></h3>
-                        <p><strong>Préparation:</strong> <?= h($recipe['preparation']) ?></p>
-                        <p><strong>Ingrédients:</strong> <?= h($recipe['ingredients']) ?></p>
-                        <p><strong>Index:</strong> <?= h(implode(", ", $ingredients)) ?></p>
-
-                        <form action="../backend/dashboard.php" method="POST">
-                            <input type="hidden" name="recipe_id" value="<?= $recipeId ?>">
-                            <button name="action" value="favoris" class="btn-favoris">Ajouter aux favoris</button>
-                        </form>
-                    </div>
-                <?php endwhile; ?>
+            <!-- JS will populate this container -->
+            <div class="cards-container" id="cards-container">
+                <p>Chargement des recettes...</p>
             </div>
         </main>
     </div>
+
 </body>
+<script>
+    const scrollContainer = document.querySelector(".dashboard-main");
+
+    // Save scroll position on form submit (for favorites)
+    document.addEventListener("submit", e => {
+        if (e.target.tagName === "FORM") {
+            localStorage.setItem("scrollTop", scrollContainer.scrollTop);
+        }
+    });
+
+    // Restore scroll position
+    window.addEventListener("load", () => {
+        const scrollTop = localStorage.getItem("scrollTop");
+        if (scrollTop !== null) {
+            scrollContainer.scrollTop = parseInt(scrollTop, 10);
+            localStorage.removeItem("scrollTop");
+        }
+    });
+</script>
 
 </html>

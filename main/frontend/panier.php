@@ -89,5 +89,24 @@ if ($userId) {
         </div>
     </main>
 </body>
+<script>
+    const scrollContainer = document.querySelector(".dashboard-main");
+
+    // Save scroll position
+    document.querySelectorAll("form").forEach(form => {
+        form.addEventListener("submit", () => {
+            localStorage.setItem("scrollTop", scrollContainer.scrollTop);
+        });
+    });
+
+    // Restore scroll position
+    window.addEventListener("load", () => {
+        const scrollTop = localStorage.getItem("scrollTop");
+        if (scrollTop !== null) {
+            scrollContainer.scrollTop = parseInt(scrollTop, 10);
+            localStorage.removeItem("scrollTop");
+        }
+    });
+</script>
 
 </html>
