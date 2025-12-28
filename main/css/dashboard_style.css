@@ -161,6 +161,45 @@ body {
   border-color: black;
 }
 
+.tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.tag-input input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 120px;
+  padding: 6px;
+  font-size: 15px;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #000;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 15px;
+  font-size: 13px;
+}
+
+.tag button {
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
 /* AUTOCOMPLETE DROPDOWN */
 .autocomplete {
   position: absolute;

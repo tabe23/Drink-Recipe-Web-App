@@ -1,22 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
   const includeInput = document.querySelector("#include-input");
   const excludeInput = document.querySelector("#exclude-input");
+  const includeBox = document.querySelector("#include-tags");
+  const excludeBox = document.querySelector("#exclude-tags");
   const cardsContainer = document.querySelector("#cards-container");
 
-  includeInput.addEventListener("input", triggerSearch);
-  excludeInput.addEventListener("input", triggerSearch);
+  let includes = [];
+  let excludes = [];
 
-  setupAutocomplete(includeInput);
-  setupAutocomplete(excludeInput);
+  setupAutocomplete(includeInput, "include");
+  setupAutocomplete(excludeInput, "exclude");
 
   function triggerSearch() {
-    const include = includeInput.value.trim();
-    const exclude = excludeInput.value.trim();
-
     fetch(
       `../backend/search_recipes.php?include=${encodeURIComponent(
-        include
-      )}&exclude=${encodeURIComponent(exclude)}`
+        includes.join(",")
+      )}&exclude=${encodeURIComponent(excludes.join(","))}`
     )
       .then((res) => res.json())
       .then((recipes) => {
@@ -26,11 +25,35 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
         recipes.forEach((r) => cardsContainer.appendChild(createRecipeCard(r)));
-      })
-      .catch((err) => console.error("Error fetching recipes:", err));
+      });
   }
 
-  function setupAutocomplete(input) {
+  function addTag(value, type) {
+    const list = type === "include" ? includes : excludes;
+    const box = type === "include" ? includeBox : excludeBox;
+
+    if (list.includes(value)) return;
+
+    list.push(value);
+
+    const tag = document.createElement("div");
+    tag.className = "tag";
+    tag.innerHTML = `
+      ${value}
+      <button>&times;</button>
+    `;
+
+    tag.querySelector("button").onclick = () => {
+      list.splice(list.indexOf(value), 1);
+      tag.remove();
+      triggerSearch();
+    };
+
+    box.insertBefore(tag, box.querySelector("input"));
+    triggerSearch();
+  }
+
+  function setupAutocomplete(input, type) {
     const dropdown = document.createElement("div");
     dropdown.className = "autocomplete";
     input.parentElement.appendChild(dropdown);
@@ -47,11 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const el = document.createElement("div");
             el.className = "autocomplete-item";
             el.textContent = item;
-            el.addEventListener("click", () => {
-              input.value = item;
+
+            el.onclick = () => {
+              addTag(item, type);
+              input.value = "";
               dropdown.innerHTML = "";
-              triggerSearch();
-            });
+            };
+
             dropdown.appendChild(el);
           });
         });
@@ -62,27 +87,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Reuse the same card creation logic as in sidemenu.js
   function createRecipeCard(recipe) {
     const div = document.createElement("div");
     div.className = "card";
 
     const imageName = generateImageName(recipe.titre);
-    const imagePath = `../Photos/${imageName}`;
 
     div.innerHTML = `
       <div class="card-image">
-        <img src="${imagePath}" onerror="this.src='../../ressources/empty.jpg'">
+        <img src="../Photos/${imageName}" onerror="this.src='../../ressources/empty.jpg'">
       </div>
       <h3>${recipe.titre}</h3>
       <p><strong>Préparation:</strong> ${recipe.preparation}</p>
       <p><strong>Ingrédients:</strong> ${recipe.ingredients}</p>
-      <form action="../backend/dashboard.php" method="POST">
-        <input type="hidden" name="recipe_id" value="${recipe.id}">
-        <button name="action" value="favoris" class="btn-favoris">
-          Ajouter aux favoris
-        </button>
-      </form>
     `;
     return div;
   }

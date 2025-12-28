@@ -57,13 +57,19 @@ require_once "../backend/config.php";
 
             <div class="search-layer">
                 <div class="search-bars">
+
                     <div class="search-bar">
-                        <input id="include-input" type="text" placeholder="Inclure..." />
+                        <div class="tag-input" id="include-tags">
+                            <input id="include-input" type="text" placeholder="Inclure..." />
+                        </div>
                     </div>
 
                     <div class="search-bar">
-                        <input id="exclude-input" type="text" placeholder="Exclure..." />
+                        <div class="tag-input" id="exclude-tags">
+                            <input id="exclude-input" type="text" placeholder="Exclure..." />
+                        </div>
                     </div>
+
                 </div>
             </div>
 

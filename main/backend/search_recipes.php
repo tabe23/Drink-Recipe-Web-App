@@ -1,38 +1,49 @@
 <?php
 require_once "config.php";
 
-$include = $_GET['include'] ?? '';
-$exclude = $_GET['exclude'] ?? '';
+$includeRaw = $_GET['include'] ?? '';
+$excludeRaw = $_GET['exclude'] ?? '';
 
-$include = trim($mysqli->real_escape_string($include));
-$exclude = trim($mysqli->real_escape_string($exclude));
+// Convert comma-separated strings to arrays
+$includes = array_filter(array_map('trim', explode(',', $includeRaw)));
+$excludes = array_filter(array_map('trim', explode(',', $excludeRaw)));
 
 $whereClauses = [];
 
-// INCLUDE: recipe must have at least one ingredient (or descendant) matching
-if ($include !== '') {
+/**
+ * INCLUDE LOGIC
+ * A recipe must satisfy ALL include ingredients
+ */
+foreach ($includes as $inc) {
+    $inc = $mysqli->real_escape_string($inc);
+
     $whereClauses[] = "
         r.id IN (
             SELECT ri.recipe_id
             FROM recipe_ingredient ri
-            JOIN ingredients i ON ri.ingredient_id = i.id
+            JOIN ingredients i ON i.id = ri.ingredient_id
             LEFT JOIN ingredient_children ic ON ic.child_id = i.id
-            WHERE i.nom LIKE '%$include%'
-               OR ic.parent_name LIKE '%$include%'
+            WHERE i.nom LIKE '%$inc%'
+               OR ic.parent_name LIKE '%$inc%'
         )
     ";
 }
 
-// EXCLUDE: recipe must NOT have any ingredient (or descendant) matching
-if ($exclude !== '') {
+/**
+ * EXCLUDE LOGIC
+ * A recipe must NOT satisfy ANY exclude ingredient
+ */
+foreach ($excludes as $exc) {
+    $exc = $mysqli->real_escape_string($exc);
+
     $whereClauses[] = "
         r.id NOT IN (
             SELECT ri.recipe_id
             FROM recipe_ingredient ri
-            JOIN ingredients i ON ri.ingredient_id = i.id
+            JOIN ingredients i ON i.id = ri.ingredient_id
             LEFT JOIN ingredient_children ic ON ic.child_id = i.id
-            WHERE i.nom LIKE '%$exclude%'
-               OR ic.parent_name LIKE '%$exclude%'
+            WHERE i.nom LIKE '%$exc%'
+               OR ic.parent_name LIKE '%$exc%'
         )
     ";
 }

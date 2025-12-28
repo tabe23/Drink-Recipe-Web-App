@@ -1,0 +1,104 @@
+/* ================= GENERAL ================= */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  margin: 10px auto;
+  width: 96%;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-header button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background-color: black;
+  color: white;
+}
+
+.dashboard-header button:hover {
+  background-color: #333;
+}
+
+/* ================= PROFILE CONTAINER (UNCHANGED) ================= */
+.profile-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.profile-container h2 {
+  margin-bottom: 20px;
+}
+
+.profile-form {
+  display: grid;
+  gap: 12px;
+}
+
+.profile-form label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.profile-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.btn-save {
+  margin-top: 15px;
+  background: black;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background: #333;
+}
+
+.danger-zone {
+  margin-top: 30px;
+}
+
+.danger-zone button {
+  background: #c62828;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.danger-zone button:hover {
+  background: #a61d1d;
+}

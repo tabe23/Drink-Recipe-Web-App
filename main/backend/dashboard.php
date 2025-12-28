@@ -17,7 +17,7 @@ switch ($action) {
     case "profile":
         if (!isLoggedIn())
             redirect("../frontend/login_form.php");
-        redirect("../frontend/user_profile.php");
+        redirect("../frontend/infos.php");
         break;
     case "panier":
         redirect("../frontend/panier.php");

@@ -8,7 +8,16 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch("../backend/get_top_categories.php")
     .then((res) => res.json())
     .then((data) => {
-      data.forEach((cat) => rootList.appendChild(createCategoryNode(cat.nom)));
+      data.forEach((cat) => {
+        const node = createCategoryNode(cat.nom);
+        rootList.appendChild(node);
+
+        // AUTO-CLICK "Aliment" on page load
+        if (cat.nom.toLowerCase() === "aliment") {
+          const btn = node.querySelector("button.sidebar-item");
+          setTimeout(() => btn.click(), 0);
+        }
+      });
     });
 
   // Load all recipes initially
