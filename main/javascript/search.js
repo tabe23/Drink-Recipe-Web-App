@@ -100,6 +100,12 @@ document.addEventListener("DOMContentLoaded", () => {
       <h3>${recipe.titre}</h3>
       <p><strong>Préparation:</strong> ${recipe.preparation}</p>
       <p><strong>Ingrédients:</strong> ${recipe.ingredients}</p>
+      <form action="../backend/dashboard.php" method="POST">
+        <input type="hidden" name="recipe_id" value="${recipe.id}">
+        <button name="action" value="favoris" class="btn-favoris">
+          Ajouter aux favoris
+        </button>
+      </form>
     `;
     return div;
   }
